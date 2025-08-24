@@ -1,0 +1,693 @@
+% AER-Article.tex for AEA last revised 22 June 2011
+\documentclass[AER]{AEA}
+\usepackage{breqn}
+\usepackage{graphicx}
+\usepackage{enumerate}   
+\usepackage{float}
+\usepackage{amssymb,latexsym,amsmath}     % Standard packages
+\usepackage{graphicx}
+\usepackage{authblk}
+\usepackage{dsfont}
+\usepackage{tfrupee}  
+\usepackage{amsthm}
+\renewcommand\qedsymbol{$\blacksquare$}
+\usepackage{color}
+\usepackage{mathptmx}
+\usepackage{natbib}
+\usepackage{amssymb,amsmath,enumerate}
+\usepackage{multirow}
+\usepackage{bm}
+\usepackage{epsfig}
+\usepackage{bbm}
+\usepackage{multicol}        % used for the two-column index
+\usepackage{url}
+\usepackage{titlesec}
+\setcounter{secnumdepth}{4}
+\usepackage{longtable} % new
+\usepackage{booktabs}
+\DeclareMathOperator*{\Max}{Max}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{bbold}
+\theoremstyle{theorem}
+\newtheorem{res}{Result}
+\usepackage{tabulary}
+\usepackage{appendixnumberbeamer}
+\newcommand{\RNum}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+\expandafter\def\expandafter\insertshorttitle\expandafter{%
+	\insertshorttitle\hfill\insertframenumber\,/\,\inserttotalframenumber}
+\usepackage{ragged2e}
+%\usepackage{dirtytalk}
+\usepackage[]{quoting}
+
+\urldef{\FFive}\url{http://www.cdsco.nic.in/writereaddata/fdcexpert%2019.1.2016.pdf}
+\urldef{\FSix}\url{http://164.100.47.5/newcommittee/reports/englishcommittees/committee%20on%20health%20and%20family%20welfare/59.pdf}
+\urldef{\FEight}\url{https://cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/Committee/dtab_sub_report.pdf}
+\urldef{\FTwentytwo}\url{https://www.investindia.gov.in/sector/pharmaceuticals#:~:text=The%20country%20is%20home%20to,of%20over%2010%2C500%20manufacturing%20facilities}
+
+
+% The mathtime package uses a Times font instead of Computer Modern.
+% Uncomment the line below if you wish to use the mathtime package:
+%\usepackage[cmbold]{mathtime}
+% Note that miktex, by default, configures the mathtime package to use commercial fonts
+% which you may not have. If you would like to use mathtime but you are seeing error
+% messages about missing fonts (mtex.pfb, mtsy.pfb, or rmtmi.pfb) then please see
+% the technical support document at http://www.aeaweb.org/templates/technical_support.pdf
+% for instructions on fixing this problem.
+
+% Note: you may use either harvard or natbib (but not both) to provide a wider
+% variety of citation commands than latex supports natively. See below.
+
+% Uncomment the next line to use the natbib package with bibtex 
+%\usepackage{natbib}
+
+% Uncomment the next line to use the harvard package with bibtex
+%\usepackage[abbr]{harvard}
+
+% This command determines the leading (vertical space between lines) in draft mode
+% with 1.5 corresponding to "double" spacing.
+\draftSpacing{2}
+%\usepackage[margin=0.9in]{geometry} % Use this to adjust margins.
+
+\begin{document}
+
+\title{Tax Reforms and Return Heterogeneity: Quantitative Insights on Wealth Inequality and Welfare}
+
+
+
+
+\shortTitle{}
+\author{Ashish Kumar\footnote{I would like to thank my advisors Prof. Christoper Carroll and Prof. Olivier Jeanne for their continuous support and excellent feedback. I would like to also thank Stelios Fourakis, Alan Lujan, Mateo Velásquez-Giraldo, Adrian Monninger, and William Du for helpful conversations.}   \\Johns Hopkins University \\Advisor: Christopher Carroll\\ Second Reader: Olivier Jeanne}
+\date{\today}
+\pubMonth{}
+\pubYear{}
+\pubVolume{}
+\pubIssue{}
+\JEL{}
+\Keywords{}
+
+\begin{abstract}
+%	This paper studies the trade-offs associated with income redistribution while implementing wealth taxation in the presence of rate of return heterogeneity. \cite{guvenen2023use} examined a similar question and concluded wealth taxation can be welfare-enhancing in the presence of rate of return heterogeneity. By transferring resources from non-productive agents in the economy (agents with lower rate of return) to productive agents, wealth taxation, induces higher investment which results in higher capital stock which in a general equilibrium setting increases wages, consumption, output and overall welfare of agents in the new steady state. And while they have luxury-type bequest motives in their model, still they fail to incorporate the non-homothetic preferences seriously in their model. That matters because wealth taxation along with a social security, transfer resources from high-savers to low savers (since higher wealth holdings are positively correlated with higher permanent income),  redistribution lowers aggregate savings and depresses investment. That force operates against the mechanism active in their paper. To determine which force will dominate, we build and solve a quantitative general-equilibrium overlapping generations model with all the relevant features to shed light on the question-\textcolor{red}{Add a summary of results once completed.}.
+This paper extends the analysis of wealth taxation reforms by \cite{guvenen2023use} by relaxing the assumptions imposed on non-homothetic preferences and examining the implications of bequest taxes. Using a quantitative general equilibrium overlapping generations model with persistent rate of return heterogeneity, we replace capital income taxation with wealth and inheritance taxes in two separate reforms to examine their efficiency and distributional impacts. The model shows that wealth taxation, compared to capital income taxation, enhances aggregate consumption, capital stock, and overall welfare, especially benefiting younger individuals with high investment abilities. In contrast, inheritance taxes yield mixed results, with modest welfare improvements but a reduction in aggregate capital and output. These findings contribute to the debate on optimal taxation policies by highlighting critical trade-offs associated with different tax structures.
+\end{abstract}
+\maketitle
+\pagebreak
+
+\section{Introduction}
+
+Is it optimal to tax capital income or stock of wealth? There has been a recent surge in the literature trying to answer this question while taking into account the heterogeneous and persistent rate of returns people earn on their investments (\cite{bach2020rich, fagereng2020heterogeneity, smith2021top}). In particular, absent rate of return heterogeneity both forms of taxation are equivalent, and conversely, in its presence two forms of taxation have opposite implications for efficiency and inequality (\cite{guvenen2023use}). Under capital income tax-regime, agents earning higher rate of return (a.k.a productive agents) pay more taxes. Under wealth taxation, agents with similar wealth-holdings pay same taxes irrespective of their productivity, and that expands the tax base, shifts the tax burden from productive agents  toward non-productive agents, and enables the former to increase savings.  The main conclusion of \cite{guvenen2023use} is that this reallocation mechanism increases aggregate productivity and output.
+
+A related strand of literature finds that marginal saving rates are increasing in permanent income (\cite{de2017saving, dynan2004rich, straub2019consumption}). And if wealth holdings are positively correlated with permanent income, wealth taxation, by transferring resources from high savers (high MPS agents) to low savers will result in lower aggregate savings and that in turn will put upward pressure on interest rates\footnote{Assuming social security which is the main mechanism behind the transfers  is partly financed by tax-revenues.}. That increase in borrowing costs will restrict firms from investing more, which adversely affects output, wages, consumption and overall welfare in the economy. Notice that, this force operates against the main mechanism driving results in \cite{guvenen2023use}.  The focus of this paper is to have a horse race between the two competing forces to see which one comes on top in a well-specified quantitative general equilibrium model featuring all the relevant forces driving wealth inequality. 
+
+% One paragraph on contribution
+%\cite{saez2019progressive}  argue that wealth taxes can reduce economic inequality significantly without major impacts on productivity by targeting the ultra-wealthy whose consumption is not constrained by their wealth. In contrast, 
+This paper is closely related to the literature on optimal taxation (\cite{conesa2009taxing}). Many existing papers in the literature have pointed out the crucial trade-offs in implementing wealth taxation. \cite{boar2023should} argue that although wealth taxation may offer some efficiency gains, these are outweighed by the redistributional benefits from taxing the profits of wealthier entrepreneurs. The effectiveness of wealth taxes remains limited, regardless of the planner's redistribution preferences or tax structure. 
+
+The main contribution of this paper is to highlight an additional trade-off associated with wealth taxation. First that trade-off hinges on whether wealthy households have higher MPS compared to hand-to-mouth households. If that is indeed the case, then for a trade-off to exist it must be the case that redistribution induced by taxing wealth lowers capital stock and boosting investment would improve welfare. We examine this issue by introducing non-homothetc preferences in the model by modeling luxury-type bequest motives. While  \cite{guvenen2023use} also model warm-glow bequest motives where bequests are regarded as luxury goods; however, the extent to which their setup induces a differential saving behavior across permanent income distribution is rather limited. The reason is that they fix the relative risk-aversion coefficient on bequests to be the same as relative risk-aversion coefficient on consumption. 
+\cite{straub2019consumption} finds that saving is indeed a luxury good which translates to the fact that utility over savings is more linear than utility over consumption (or CRRA parameter over consumption is higher than its counterpart on savings/bequests). We utilize that insight in this paper to relax the assumption imposed by \cite{guvenen2023use} and analyze its implications using a model featuring rate of return heterogeneity and stochastic earnings.
+
+
+Secondly, this paper also examines whether a one-time inheritance tax could be a better alternative to both standalone regimes of capital income taxation and wealth taxation. The intuition for why it might be a better alternative to wealth taxes is as follows. As discussed previously, wealth taxes transfer resources from agents with high MPS to agents with low MPS. Moreover, they also have a distortionary effect on the incentives to save. Both these reasons might induce a lower capital stock and hence lower output by subduing investment response from firms due to less household savings in the economy. Bequest taxes on the other hand are levied when parents pass on their assets to their children either voluntarily or accidentally (in case of sudden death). So, they might be less distortionary than wealth taxes if parents only care about the gross assets they bequeath, and  heirs are responsible for paying the inheritance tax. 
+% I am not sure about what the intuition is for the case when net-bequests enter the utility function. Discuss it with Chris and complete the logic here:
+%Even if parents care about net bequests (assets after paying bequest taxes), still under non-homothetic preferences parents are less sensitive to the amount they bequeath which makes them less distortionary  
+
+Therefore, this paper also contributes to the growing literature in public finance using quantitative general equilibrium models to study the implications of abolishing or changing the structure of estate taxation in the United States. In particular, \cite{de2014bequests}  examines the role of bequests in shaping retirement wealth distribution, highlighting significant heterogeneity among households. The central finding is that bequests amplify wealth inequality, with wealthier individuals receiving and giving larger bequests, thus perpetuating wealth concentration across generations. \cite{cagetti2009estate} evaluates the effects of estate taxation within a quantitative general equilibrium model focusing on entrepreneurship and wealth distribution. The authors find that the estate tax primarily distorts the saving and investment decisions of very wealthy individuals, thereby reducing overall output and savings. They demonstrate that while abolishing the estate tax increases welfare for the super-rich, most of the population experiences welfare losses, especially if other taxes are raised to maintain fiscal balance. (\cite{laitner2001inequality, castaneda2003accounting}) also investigate estate taxation by constructing quantitative models that partially replicate the highly unequal wealth distribution seen in U.S. data.
+
+
+None of the models in the aforementioned papers incorporate rate of return heterogeneity, a crucial mechanism in generating the significant wealth inequality (\cite{benhabib2019wealth, bach2020rich, fagereng2020heterogeneity, smith2021top}). 
+%Ignoring that mechanism could have serious implications on examining the effect of inheritance taxes on saving decisions of households vis-a-vis other tax regimes. For instance: An agent  earning higher rate of return  on his investments will face a lower tax bill in case of inheritance tax regime compared to capital income tax regime. The same logic outlined in  \cite{guvenen2023use} applies here as well. And as discussed earlier, inheritance tax might be less distortionary than taxing wealth. Therefore, this paper contributes to the literature by examining the distributional and efficiency related implications in three alternative tax regimes in the presence of all three important forces responsible for skewed wealth distribution. 
+Neglecting this mechanism could significantly affect the analysis of inheritance taxes on household saving decisions compared to other tax regimes. For example, an individual earning a higher rate of return on investments would have a lower tax bill under an inheritance tax regime than under a capital income tax regime especially if he does not plan on leaving bequests. Even if they leave bequests, the reallocation mechanism presented in  \cite{guvenen2023use} still applies here since, stock of wealth rather than flow of income is taxed under an inheritance tax regime. As previously discussed, inheritance taxes may be less distortionary than wealth taxes. Consequently, this paper contributes to the literature by examining the distributional and efficiency implications of three alternative tax regimes, considering the three key forces that drive wealth inequality-namely stocahstic earnings, persistent rate of return heterogeneity and non-homothetic preferences.
+
+Towards that end, we build an overlapping generations model in which individuals derive utility from consumption and have a warm-glow bequest motive. For now, the labor supply is assumed to be exogenous, but that assumption will be relaxed in future. The key aspect of the model is the presence of rate of return heterogeneity which is persistent across generations but is fixed within an agent's lifetime. That allows some agents to earn a significantly higher rate of returns on their wealth than others. The model in \cite{guvenen2023use} features entrepreneurs, each producing a differentiated intermediate good using a proprietary technology which pins down the profits that they earn. All  intermediate goods are aggregated along with labor by a representative firm to produce a final good. Every agent in their economy could potentially be an entrepreneur depending on the draw of their productivity which is modeled using a Markov-Chain process. That way of modeling endogenous rate of returns, even though clever, might not correspond to how people earn persistent rate of returns in the real world. So, in this paper, we decide to model them using a reduced form approach. In particular, we assume there is a time-invariant cross-sectional return distribution, and  market rental rate is scaled up and down depending on the agent's draw from that distribution at the time of birth which will be correlated with that of their parent's return type. Intuitively, the rate of return type could be thought of as investment ability which individual partially inherits from their parents. 
+
+
+In addition, agents face idiosyncratic labor income risk, mortality risk, and various intergenerational links-accidental and voluntary bequests, permanent skill and rate of return type transmission across generations (a.k.a. inheritance of ability). Several studies have documented that latter is a crucial mechanism for perpetuating wealth and income inequality over time (\cite{de2016wealth, de2004wealth, yang2013social, de2014bequests, kotlikoff1981role, modigliani1984measuring, gale1994intergenerational}). The calibrated model closely matches the main features of the U.S. wealth distribution, which was the focus of the calibration exercise. Additionally, the model performs well in capturing other important aspects that were not directly targeted during calibration. For example, our model's key moments from the rate of return distribution are similar to those found in the influential study by \cite{fagereng2020heterogeneity}, which documents persistent rate of return heterogeneity.
+
+The main analysis conducted in this paper is as follows. Starting with a benchmark economy featuring the existing U.S. tax system of capital income taxation, we study a revenue-neutral tax reform of replacing it with a flat-rate wealth tax. We do a similar exercise by replacing the former with a flat inheritance tax. Two common features across these experiments are- (i) capital income taxes are replaced with either flat wealth tax or flat inheritance tax, and (ii) they are levied on all the agents in the economy (i.e. no exemptions or any statutory limits are incorporated in the model at this point)\footnote{To make these counterfactual exercises bear any resemblance to reality, I need to incorporate additional details into the model, which I intend to do in future depending on the feedback I get from my advisors.}. The goal is to compare the welfare across these stationary equilibria. In the future work, we plan to extend the analysis to transition paths, and optimal tax analysis. 
+
+Our findings show that replacing capital income taxation with wealth taxation increases aggregate consumption, capital stock, and overall welfare. This outcome is particularly beneficial for younger individuals with high investment abilities, who experience significant welfare gains. The model indicates a 21\% increase in capital stock, a 6.8\% rise in output, and a 10.3\% boost in consumption, aligning closely with the results of \cite{guvenen2023use}, which also observed positive effects from wealth taxation. The primary mechanism driving these results is the reallocation of resources from low to high return individuals, fostering higher savings and investment in the economy. 
+
+Conversely, the introduction of inheritance taxes yields mixed results. While there are slight welfare improvements for working-age individuals with high investment abilities, the overall impact on the economy is less favorable compared to wealth taxation. Aggregate capital and output decline, with the capital stock decreasing by 1.48\% and output falling by 0.49\% relative to benchmark economy featuring capital-income taxation. The bequest tax reform disproportionately affects retirees, who enter retirement with lower savings and receive lower pension. This reform's negative effects on savings and investment overshadow the modest welfare gains, leading to a reduction in aggregate economic activity. These findings highlight the trade-offs associated with different tax regimes and underscore the importance of considering investment abilities and life-cycle stages when designing optimal taxation policies.
+
+Our investigation aimed to determine whether relaxing the assumption in \cite{guvenen2023use} that limited the scope of non-homothetic preferences in their model would undermine the main mechanism driving their results. We do not find substantial evidence to support this claim. However, our current model lacks certain relevant features, such as endogenous labor choices and stochastic rates of return within an agent's lifetime, which could potentially alter the results. Future research should incorporate these elements to provide a more comprehensive understanding of the optimal taxation debate.
+
+
+\section{The Model}
+
+We study a model featuring heterogeneous households, and a representative firm. Households differ based on their skill levels and investment abilities (which results in permanent income and rate of return heterogeneity). The infinitely lived  government raises revenues through taxes and provide social security in the form of pensions. Different components of the model are described in detail below.
+
+\subsection{Households}
+
+\subsubsection{Demographics}
+
+We adopt an overlapping generations model with intergenerational altruism. Every agent enters the labor market after reaching 20 years of age, and from thereon start making consumption and saving decisions based on their labor income and earnings from assets.  Agents retire and start earning pension after attaining 68 years of age, and they face mortality risk for the remainder of their life. Moreover, the offspring of the agent enters the economy when latter attains 56 years of age. Note that this overlapping generation structure implies that while an agent is active in labor market, he faces uncertainty with regards to their income (due to persistent idiosyncratic income shocks) and bequests (accidental bequests-in case their parents die before completing their life-cycle). All agents die after they are 92 years old, and all their assets not consumed until then are bequeathed to their offspring (voluntary bequests). To reduce the computational burden, 1 model period corresponds to 12 years \footnote{This assumption can be relaxed easily in future work.}. Even with this assumption, the state space of the model is huge with 60 million states\footnote{Despite the massive state space, the JIT compiler of JULIA coupled with its multi-threading features make it feasible to solve, simulate and estimate the model.}. Figure-\ref{Fig_1} provides a  summary of the demographic structure and timing of events in the model.
+
+\begin{figure}[h!]
+	\caption{Summary of timing in the OLG model}
+	\includegraphics[width=1\textwidth]{OLG_Structure}
+	%	\includegraphics[width=1\textwidth]{Baseline_Price} 
+	%	\begin{figurenotes}
+		%
+		%	\end{figurenotes}
+	\label{Fig_1}
+\end{figure}
+
+Every period, individuals are essentially making one decision-how much to consume or save out of their market resources. Each agent is born with two types of skill-one that determines their productivity as a worker, and second their ability to generate returns from their investment. Below, we describe these skills, market arrangements, firms production technology, and then spell out the individual's decision problem  before retirement, and after retirement.
+
+\subsubsection{Labor Market Productivity}
+
+The productivity $p_{i,t}$ of individual i at time t is modeled in a fairly standard format:
+
+\begin{equation}\label{Eq_1}
+	\begin{aligned}
+		&p_{i,t} = h_{i}\cdot l_{t} \cdot e^{z_{i,t}} \quad   \text{for} \quad  t < R 
+%		\begin{cases}
+%			h_{i}\cdot l_{t} \cdot e^{z_{i,t}} \quad   \text{for} \quad  t < R \\
+%			h_{i}\cdot l_{R-1}   \quad  \text{for} \quad  R \leq t \leq T \\
+%		\end{cases}
+	\end{aligned}
+\end{equation}
+
+where $h_i$ is the permanent skill type of agent which is correlated with their parents' skill level. The transmission of skill across generations depends on the transition matrix $P_{parents|children}$. $l_t$ captures the deterministic component that  varies with age and is common across all agents to ensure a hump-shaped labor earning profile during the life-cycle. $z_{i,t}$ follows an AR(1) process:
+
+\begin{equation}\label{Eq_2}
+	\begin{aligned}
+		&z_{i,t} = \alpha z_{i,t-1} + \epsilon_{i,t}
+	\end{aligned}
+\end{equation}
+
+with $ \epsilon_{i,t} \sim \mathcal{N}(0, \sigma^{2}_{\epsilon})$. Every agent inelastically supply one unit of their labor  directly to  representative firm producing final good. The aggregate labor supply is therefore given by:
+
+\begin{equation}\label{Eq_2}
+	\begin{aligned}
+		&L = \int p_{i,t(i)} di
+	\end{aligned}
+\end{equation}
+
+where t(i) refers to age of individual i in the current period, and  $p_{i,t(i)}$ corresponds to efficiency adjusted labor hours for worker i. Therefore, for a given market wage rate $\bar{w}$, the labor earnings for individual i is given by $y_{i,t} = \bar{w}\cdot p_{i,t}$ for periods when he is active in labor market. 
+
+\subsubsection{Rate of Return Heterogeneity}
+
+%To model rate of return heterogeneity, we assume every agent is born with an ability to invest which again is correlated with their parents' ability. A simple way to model it is by assuming households convert their savings to efficient units of capital before lending them to firms. These efficiency units of capital are scaled versions of original savings. For instance: if individual i is thrice as good as individual j in terms of investing, then individual i's 1 unit of savings would be equivalent to 2 units of efficiency units of capital compared to 0.67 units of efficiency unit of capital for individual j. Firms pay a  market rental rate  on per unit of efficiency units of capital. Therefore, the rate of return individual i earns per unit of savings is given by:
+
+To model rate of return heterogeneity, we assume every agent is born with an ability to invest which again is correlated with their parents' ability. All households supply their savings to the representative firm, who pays a market rental rate ($\bar{r}$) per unit of capital, which is determined in equilibrium. In order to introduce heterogeneity, we simply assume there is a cross-sectional distribution of returns which scales the market rental rate up and down depending on the draw of the individual from that distribution. For instance: if individual i is thrice as good as individual j in terms of investing, and if market rental rate is 0.02, then 1 unit of investment by former would yield 0.04 returns on savings compared to 0.0134 return on saving enjoyed by j.  Once drawn, that idiosyncratic return  is deterministic within an agents' lifetime\footnote{This assumption can be easily relaxed in future.} but varies across generations.  Therefore, the rate of return individual i earns per unit of savings is given by:
+
+\begin{equation}\label{Eq_3}
+	\begin{aligned}
+		& \tilde{r}_{i} = \bar{r}\cdot r_{i}\\
+	\end{aligned}
+\end{equation}
+
+where $r_i$ is the permanent individual-specific rate of return component that scales market rate of return up and down. Across generations, transmission of ability to invest is modeled as an AR(1) process as specified below:
+
+\begin{equation}\label{Eq_4}
+	\begin{aligned}
+		& r_{i}^{\text{child}} = \mu^r + \rho^{r}r_{i}^{\text{parent}} + \nu_{i}, \quad \nu_{i} \sim \mathcal{N}(0, \sigma^{2}_{\nu}) \\
+	\end{aligned}
+\end{equation}
+
+We approximate the above AR(1) process using a finite-state Markov-Chain process. That process is part of the calibration exercise to match the model's wealth distribution to the observed wealth distribution in data.
+
+
+\subsubsection{Preferences}
+
+Individuals derive utility from consumption, c, during their lifetime, in addition to warm-glow utility from bequests b, they leave upon death. The functional forms are specified below:
+
+\begin{equation}\label{Eq_5}
+	\begin{aligned}
+		& u(c) = \frac{c^{1 - \rho}}{1 - \rho},  \quad \quad  {v}(b) = \kappa  \frac{(b + \underline{a})^{1 - \gamma}}{1 - \gamma}  \\
+	\end{aligned}
+\end{equation}
+
+Note that, risk aversion parameter on consumption $\rho$ is different from risk-aversion parameter on bequests $\gamma$. The latter will be estimated during the calibration process. $\kappa$ measures the strength of the bequest motives, and $\underline{a}$ corresponds to a shift parameter that makes warm-glow bequests a luxury-good. There are many ways in which the above setup could deviate from the homothetic consumption-saving behavior. If $\gamma < \rho$, the consumption and savings/bequest path becomes non-linear. Intuitively, this means that the agent is more risk-averse regarding consumption than bequests. This implies that as wealth increases, the agent is more willing to allocate a relatively larger proportion of additional wealth to bequests rather than consumption. Higher risk aversion in consumption means that the agent values smooth consumption highly and is less willing to take risks that might lead to fluctuations in consumption levels. Lower risk aversion in bequests means that the agent is more willing to take risks regarding the amount left as bequests, which might imply a desire to leave significant bequests when wealth allows, even if it introduces some uncertainty. This is different from the standard homothetic case, $\gamma  = \rho$, where the agent’s preferences for consumption and bequests scale proportionately with their wealth. This implies that as wealth increases, the proportion of wealth allocated to consumption versus bequests remains constant. 
+
+Even if $\gamma = \rho$, but $\kappa > $ 0 and $\underline{a} > 0$, the saving-consumption path can be non-homothetic. People with few market resources save primarily due to precautionary motive while richer households have attained a level of consumption beyond which  marginal utility from additional unit of bequests is higher than marginal utility from an additional unit of consumption, so agents start to feel the warm-glow. 
+
+The model in \cite{guvenen2023use} only allowed this latter possibility, since in their model $\gamma  = \rho$. However, relaxing that assumption might lead to some serious non-linearity in the path of consumption and savings across wealth distribution, which can potentially undermine their conclusion that wealth taxation is a pareto improvement over capital income tax. Testing that hypothesis is the main focus of this paper.
+
+\subsection{Firms}
+
+The final-good producing sector is competitive, and we assume Cobb-Douglas production technology. The profit maximization problem of the firm then is:
+
+\begin{equation}\label{Eq_6}
+	\begin{aligned}
+		&  \Max_{K, L} \left(  K^{\alpha}L^{1-\alpha} -( \bar{r} + \delta)K - \bar{w}L    \right) \\
+		& \text{where:}\\
+		& L  = \int p_{i,t} di\\
+		& K   = \int  a_{i,t} di\\
+	\end{aligned}
+\end{equation}
+
+The first order conditions yield the market wage per efficiency unit of labor, and rental rate per unit of capital.
+
+\[ \bar{w} = (1- \alpha)\left(\frac{K}{L} \right)^{\alpha}  \]
+\[\bar{r}  = \alpha \left(\frac{K}{L} \right)^{\alpha-1} - \delta \]
+
+\subsection{Government and the Tax/Transfer system}
+
+In the baseline model, the government imposes a flat tax rates on labor income-$\tau_{l}$, and capital income-$\tau_{k}$. In the first reform, the government imposes a flat tax rate-$\tau_{w}$-on beginning of period wealth ($a_{i,t}$)  while setting $\tau_{k} = 0$. Similarly, in the second reform government imposes a one-time flat tax rate on inheritances $\tau_b$  after they have been passed on to the offspring of parents while again setting $\tau_{k} = 0$. Note that, parents receive utility from the amount of gross-assets they leave behind to their kids. The government utilize the tax revenues to pay pensions to retirees, and it runs a balanced budget. In particular, the pensions are modeled as following:
+
+\begin{equation}\label{Eq_7}
+	\begin{aligned}
+		&  y^{p}_{i}(h_i) = \bar{w} \cdot h_{i} \cdot l_{ret-1} \cdot 0.7\\
+	\end{aligned}
+\end{equation}
+
+In words, this simply means that agents receive 70\% of the efficiency adjusted market wages where age-productivity term is set to the value in the period just before the agent retired.
+
+\subsection{Decision Problem of DB Worker}
+
+\textit{Problem before Retirement:} The optimization problem for agent i who is active in the labor market has the following recursive representation:
+
+\begin{equation}\label{Eq_8}
+	\begin{aligned}
+			&   V_{t,h,r}(m_{t}, z_{t}, \phi_{t}, m_{t}^{p}(h^p, r^p)) = \Max_{(c_{t}, a_{t})} \quad  [ u(c_{t}) + \\    
+		&  \quad \quad  \quad \quad \quad \quad \quad \quad \quad \quad  \beta \left(\psi_{t+1}\mathbb{E}\left[V_{t+1,h,r}(m_{t+1}, z_{t+1}, \phi_{t+1}, m_{t+1}^{p}(h^p, r^p))\right] +      (1 - \psi_{t+1}){v}(m_{t+1})\right) ] \\ 
+		&\text{s.t.c.} \notag \\ 
+		& \\
+		&m_{t+1} = 
+		\begin{cases}
+			(1 - \tau_{l})(\bar{w}\cdot h\cdot l_{t+1}\cdot e^{z_{t+1}})+  (1  +  (1 - \tau_{k})\bar{r}r_{i})(m_{t}-  c_{t}) +  b_{t+1}  &  \text{ under  $\tau_k$ regime} \\
+			(1 - \tau_{l})(\bar{w}\cdot h\cdot l_{t+1}\cdot e^{z_{t+1}}) +  (1 - \tau_{w})(1  +  \bar{r}r_{i})(m_{t}-  c_{t}) +  b_{t+1}  & \text{under $\tau_w$ regime} \\
+		(1 - \tau_{l})(\bar{w}\cdot h\cdot l_{t+1}\cdot e^{z_{t+1}}) +  (1  +  \bar{r}r_{i})(m_{t}-  c_{t}) +  b_{t+1}   &   \text{under $\tau_b$ regime} \\
+		\end{cases}\\ 
+		& \\
+		&m_{t+1}^{p} = 
+		\begin{cases}
+			\bar{w}\cdot l_{\text{ret}}\cdot h^p\cdot 0.7 +  (1  +  (1 - \tau_{k})\bar{r}r_{i}^p)(m_{t}^{p}-  c_{t}^{p}) &  \text{ under  $\tau_k$ regime} \\
+			\bar{w}\cdot l_{\text{ret}}\cdot h^p\cdot 0.7 + (1 - \tau_{w})(1  +  \bar{r}r_{i}^p)(m_{t}^{p}-  c_{t}^{p})  & \text{under $\tau_w$ regime} \\
+			\bar{w}\cdot l_{\text{ret}}\cdot h^p\cdot 0.7 + (1  +  \bar{r}r_{i}^p)(m_{t}^p-  c_{t}^p)  & \text{under $\tau_b$ regime} \\
+		\end{cases} \\   %		&m_{t+1}^{p}  =  (1 + \bar{r})(m_{t}^{p} - c_{t}^{p}) \\
+		& \\
+		&b_{t+1}  = 	\begin{cases}
+			(1  - (\mathbbm{1}_{(\tau \equiv \tau_{b})}) \tau_{b}) (1 + r_{i}^p\bar{r})\left[m_{t}^{p}  - c_{t}^{p}(m_{t}^{p})  \right]  \quad \text{if} &  \phi_{t+1} = 1, \phi_{t} = 0 \\
+			0 & \text{otherwise} \\
+		\end{cases}\\
+		& \\
+		&0 \leq c \leq a \\
+	\end{aligned}
+\end{equation}
+
+In particular, the value function of agent i depends on his age-t, permanent skill-$h_i$ and return type-$r_i$. $\psi_{t+1}$ is the conditional probability of surviving till period t+1 given that agent was alive until period t. $z_t$ refers to idiosyncratic income shocks, $\phi_{t}$ is a dummy indicating whether i has already received bequests. And bequests are a function of parents market resources which further depend on their permanent skill and return type. The first constraint corresponds to agents budget constraint under different tax regimes.\footnote{In \cite{guvenen2023use}, wealth tax is imposed on $(m_t - c_t)$ rather than $(1  +  \bar{r}r_{i})(m_{t}-  c_{t})$. I realized it recently, so, I did not have time to make that change and re-compute the results since estimating the model would have taken a lot of time.}  Note that, in the case of bequest taxes, agents only pay taxes on their assets when they receive bequests from their parents. The second constraint shows the evolution of parents market resources. Given the demographic structure imposed, retired agents have already received bequests from their parents, so parents market resources does not feature bequests\footnote{Pensions are assumed to be net of taxes.}. 
+
+
+
+
+\textit{Problem after Retirement:} The problem of retirees is much simpler and is laid out below:
+
+\begin{equation}\label{Eq_9}
+	\begin{aligned}
+	& V_{t,h,r}^{R}(m_{t}) = \Max_{c_{t}}   \left\{u(c_{t}) + \beta\left(\psi_{t+1}\mathbb{E}\left[V_{t+1,h,r}^{D}(m_{t+1})\right] +  (1 - \psi_{t+1})v(b_t)\right) \right\} \\
+	&\text{s.t.c.} \notag \\
+	& \\
+	&m_{t+1} = 
+	\begin{cases}
+		\bar{w}\cdot l_{\text{ret}}\cdot h\cdot 0.7 +  (1  +  (1 - \tau_{k})\bar{r}r_{i})(m_{t}-  c_{t}) &  \text{ under  $\tau_k$ regime} \\
+		\bar{w}\cdot l_{\text{ret}}\cdot h\cdot 0.7 + (1 - \tau_{w})(1  +  \bar{r}r_{i})(m_{t}-  c_{t})  & \text{under $\tau_w$ regime} \\
+		\bar{w}\cdot l_{\text{ret}}\cdot h\cdot 0.7 + (1  +  \bar{r}r_{i})(m_{t}-  c_{t})  & \text{under $\tau_b$ regime} \\
+	\end{cases} \\   %		&m_{t+1}^{p}  =  (1 + \bar{r})(m_{t}^{p} - c_{t}^{p}) \\
+	& \\
+	&0 \leq c \leq a \\
+	\end{aligned}
+\end{equation}
+
+The model is solved using the endogenous grid point method (\cite{carroll2006method}).
+
+\section{Quantitative Analysis}
+
+
+In this section, we discuss how we parameterize the baseline model. The parameters can be divided into two sets. The first set contains parameters which can be calibrated outside the model. We set  relative risk-aversion coefficient on consumption to be 2 ($\rho$ = 2) which is standard in the literature. The survival probabilities are taken from age-specific mortality rates data from the Social-Security Administration life tables. To model permanent income heterogeneity, we determine the variations in skill levels needed across income quintiles to match the labor income distribution provided by the CBO (2016). The skill transmission matrix is sourced from \cite{chetty2014land}, and it represents the proportion of children in each income quintile, based on their parents' income quintile, for nearly 9.9 million children born between 1980 and 1982. We set the capital-share in production and depreciation to be 0.33 and 0.055 respectively following NIPA (2014). In the benchmark economy, we set the flat-labor income and capital income tax to be 22.4\% and 25\% respectively following \cite{guvenen2023use}. All this information is summarized in Table-\ref{Table-1}.
+
+For a given set of parameters, our simulation algorithm is as follows. We simulate N = 100,000 families, and let our algorithm run until the wealth distribution converges. The latter is assessed by the convergence of the first two moments of the wealth distribution to a stationary process\footnote{In future, I want to experiment with alternative ways of assessing convergence.}. A similar approach is found in \cite{de2014bequests}. The idea behind simulation algorithm is straightforward. We initialize the experiment with $m_{i,t}^{p} = 0$, i.e. first generation of parents have no wealth to pass on to their kids. Next, we draw bequest shocks-$\phi_{t}^{i}$ (i.e. parents dying), and persistent productivity shocks $\epsilon_{t}^{i}$ for kids in the labor market. 
+
+
+
+\begin{table}[h!] \centering 
+	\scriptsize			
+	\caption{Summary of all the parameters in the model} 
+	\label{Table-1} 
+	\begin{center}
+		\begin{tabular}{l l c l}
+			\hline
+			\textbf{Parameter} & \textbf{Description} & \textbf{Value} & \textbf{Origin} \\
+			\hline
+			\textbf{Preferences} & & & \\
+			$\beta$ & Discount factor & 0.904 (annual) & Estimated \\
+			$\rho$ & Risk aversion para. of consumption & 2 & Literature standard \\
+			$\gamma$ & Risk aversion para. of bequest & 1.89 & Estimated \\
+			$\kappa$   & Strength of bequest motives &  5.99  &  Estimated   \\
+			$\underline{a}$ &  Shift parameter &  38.36  & Estimated  \\
+			\hline
+			\textbf{Demographics}& & & \\
+			$\psi$ & Survival prob. betw. age $j$ and $j+1$ & $\{1,1,1,1,0.83,0.58,0\}$ & SSA life tables \\
+			\hline
+			\textbf{Labour productivity} & & & \\
+			$\{m_j\}$ & Population shares by skill type & $\{0.2,0.2,0.2,0.2,0.2\}$ & Quintiles \\
+			$\{\xi_j\}$ & Labor income shares $\{\xi_j\}$ & $\{0.07,0.11,0.14,0.20,0.48\}$ & CBO 2016 \\
+			$H \equiv \{h_i\}$ & Skill of agent $i$ & $\{0.38,0.53,0.72,1.01,2.36\}$ & Matches labour inc. shares \\
+			$\{l_t\}$ & Age-depend. labour prod. pattern $\{l_t\}$ & $\{0.74,1.12,1.18,0.96,0,0\}$ & Survey of Cons. Finance \\
+			$P_{parents/children}$ & Skill transmission matrix & see Table-\ref{Table-Chetty} & Chetty et al. (2014) \\
+			$\alpha$ & AR(1) coef. of productivity process & 0.85 & De Nardi and Yang (2014) \\
+			$\sigma^2_{\varepsilon}$ & Variance of productivity shock & 0.3 & De Nardi and Yang (2014) \\
+			\hline
+			\textbf{Rate of Return process} & & & \\
+			$\mu^{r}$ & mean of AR(1) process & 0.086 & Estimated \\
+			$\rho^{r}$ & persistence in AR(1) process & 0.208 & Estimated \\
+			$\sigma_{\nu}$ & Standard deviation of random  & 1.604  & Estimated \\
+			&   component  of AR(1) process    &       & \\
+			\hline
+			\textbf{Production}& & & \\
+			$\alpha_{k}$ & Capital Share & 0.33 & NIPA, 2014 \\
+			$\delta$ & Depreciation &  0.055  &  NIPA, 2014 \\
+			$\frac{K}{Y}$ & Capital-Output Ratio & 3      \\
+			\hline
+			\textbf{Timing} & & & \\
+			$T$ & Maximum length of life & 6 & \\
+			$R$ & Retire. age / years in the labour force & 4 & \\
+			$ch$ & Parent age when child enters work force & 4 & \\
+			\hline
+			\textbf{Taxes} & & & \\
+			$\tau_{l}$ & Flat labor income tax & 22.4\% & \\
+			$\tau_k$ & Flat capital-income tax & 25\% & \\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{tablenotes}
+		
+	\end{tablenotes}
+\end{table} 
+
+Together, both these shocks pin down the market resources at households' disposal, and based on that they take consumption and saving decisions. After that we iterate forward the cash on hand-$m_{i,t+1}$ by drawing another set of productivity and bequest shocks. That step continues until the end of life for agents, i.e. t = T, and then kids  become parents after we write forward the wealth distribution $m_{i,t}^p = m_{i,t}$. In other words, the resulting distribution of parents market resources serves as the distribution of bequests for next generation. Lastly, the generations of parents and children are rolled over until the wealth distribution (and potential bequest distribution) converges.
+
+For the fixed value of parameters in the first set, parameters in the second set are calibrated by repeatedly solving and simulating the model to match eight moments from the U.S. wealth distribution and capital-output ratio, which we set to 3. We chose  discount factor ($\beta$), risk aversion parameter on bequests ($\gamma$), strength of bequest motives ($\kappa$), bequest shift parameter ($\underline{a}$), and parameters governing the rate of return transmission process across generations ($\left( \mu^r, \rho^r, \sigma_{\nu}  \right)$) to calibrate the model. In particular, we find $\gamma = 1.89$, $\kappa = 5.99$, and $\underline{a} = 38.36$ which indicates the presence of substantial non-homotheticity in the economy. The discount factor is estimated to be 0.904 which is plausible. 
+
+As for the parameters governing rate of return transmission across generations, we find $\mu_r = 0.0806$, $\rho_r = 0.208$, and $\sigma_{\nu} = 1.6$. Table-\ref{Table-2} presents the targets from the wealth distribution from Survey of Consumer Finance-2007. Our calibration matches all our targets well (also see Figure-\ref{Fig_2}).
+
+
+\begin{table}[h!] \centering 
+	\scriptsize			
+	\caption{Moments from wealth distribution from SCF-2007 and calibrated model} 
+	\label{Table-2} 
+	\begin{center}
+		\begin{tabular}{lcccccccccc}
+		\toprule
+		&   &   &   &   & Wealth  &   &   &    \\
+				&   &   &   &   & Distribution  &   &   &    \\
+		\midrule
+		Percentile       & 0--20  & 20--40 & 40--60 & 60--80 & 80--90 & 90--95 & 95--99 & 99--100 & K/Y&\textbf{Gini} (Untargeted)  \\
+		\midrule
+		Wealth share (data) & -0.002 & 0.001  & 0.045  & 0.112  & 0.120  & 0.111  & 0.267  & 0.336& 3.0 & 0.81   \\
+		Wealth share (model) & 0.00  & 0.003  & 0.043  & 0.126  & 0.143  & 0.13  & 0.21 & 0.34 & 3.0 &0.764  \\
+		\bottomrule
+	\end{tabular}
+	\end{center}
+	\begin{tablenotes}
+		The eight moments of the wealth distribution and the capital-output ratio were the targets of  calibration exercise. The estimation exercise relied on differential evolution optimization algorithm which is a global minimization algorithm,
+	\end{tablenotes}
+\end{table} 
+
+
+
+
+\begin{table}
+%	\scriptsize			
+\caption{Performance of the Model across  some untargeted moments} 
+\label{Table-3} 
+	\begin{tabular}{lccccc}
+		\hline
+		Statistics & $E(r)$ & $\sigma(r)$ & P90-P10 &$\rho(r)$ & Bequest/wealth  \\
+		\hline
+		Model estimates & 3.30\% & 4.53\% & 10.45\% & 0.21 &  0.31 \\
+		Fagereng et al. (2020) & 3.79\% & 8.59\% & 8.01\% & 0.16 & - \\
+		\cite{gale1994intergenerational} - & - & - & - & - & 0.60 \\
+		\hline
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+Table-\ref{Table-3} lists some moments that we did not target explicitly concerning rate of return distribution, and we compare how our model did relative to what \cite{fagereng2020heterogeneity} finds in their detailed study analyzing rate of return heterogeneity using the entire universe of population data from Norway. In particular, our model seems to be doing a decent job in capturing the main moments of the return distribution. The model is underestimating the standard deviation of the distribution of returns observed across population. Note that, $\rho_r$ can be interpreted as intergenerational persistence of rate of return, and our estimated value of 0.21 is close to 0.16 estimated by \cite{fagereng2020heterogeneity}.
+
+%Studies differ on their findings concerning what proportion of total wealth can be attributed to private transfers of wealth across generations. \cite{kotlikoff1981role}  estimated that around 80\% of the total value of the wealth is made up of intergenerational transfers; \cite{modigliani1988role} on the other hand attributes 80\% of total wealth to life-cycle accumulation. The difference in these studies mainly arise from whether accrued interest on transfers should be accounted to life-cycle accumulation or inherited wealth, to whether consumption durables are treated as consumption or saving, and to whether parental support for children over the age of 18 is classified as consumption or as transfers. \cite{gale1994intergenerational} uses direct data on transfers and bequests, and reports that that intergenerational wealth transfers account for atleast 60\%. That includes both bequests and inter vivos transfers, but not college payments and accrues interest to the intergenerational transfers. Our model is attributing 30\% of the wealth to bequests. Since, we are not modeling marriage and other forms of parental transfers, this statistic is not completely incorrect of true contribution of bequests to wealth accumulation. However, in future, I would like to improve the model's performance along this dimension by changing the estimation strategy.
+
+
+
+
+
+Research on the proportion of total wealth attributed to intergenerational transfers varies significantly. \cite{kotlikoff1981role} estimated that approximately 80\% of total wealth originates from such transfers. In contrast, \cite{modigliani1988role} argued that 80\% of total wealth is due to life-cycle savings. These discrepancies stem from differing views on whether accrued interest from transfers should be classified as life-cycle savings or inherited wealth, whether durable goods are considered consumption or savings, and whether parental support for adult children is classified as consumption or transfers. \cite{gale1994intergenerational}, using direct data on transfers and bequests, reported that intergenerational wealth transfers account for at least 60\% of total wealth, including both bequests and inter vivos transfers but excluding college payments and accrued interest on transfers.
+
+
+\begin{figure}[h!]
+	\caption{Lorenz Curve for Baseline and Tax Reform Economies}
+	\includegraphics[width=0.7\textwidth]{lorenz_curve}
+	%	\includegraphics[width=1\textwidth]{Baseline_Price} 
+	%	\begin{figurenotes}
+		%
+		%	\end{figurenotes}
+	\label{Fig_2}
+		\caption*{\footnotesize \textit{Notes.} We used SCF-2019  and simulation data from baseline economy featuring capital-income taxation, wealth tax-reform, and bequest tax-reform economy to construct this figure.}
+\end{figure}
+
+
+Our model currently attributes 30\% of wealth to bequests. While not completely accurate, this figure reasonably reflects the contribution of bequests to wealth accumulation, since it does not account for marriage related inter-vivos and other forms of parental transfers. To improve the model's accuracy in this area, I plan to refine the estimation strategy in future research.
+
+%The model is not accurately capturing the amount of bequests passed on, as seen in the data. Many studies (\cite{de2016wealth, hendricks2001bequests, auerbach1995annuitization}) have found that the bequests-to-wealth ratio is between 0.88\% and 1.2\%. However, the model in this paper significantly overestimates this ratio, predicting it to be 24\%. One possible reason for this could be that the model relies too much on bequests to create a skewed wealth distribution, while not giving enough importance to the transfer of skills and investment abilities from parents to children. These two factors also play a significant role in creating wealth inequality\footnote{For now, I do not know how to fix the model in that regard, but I plan to investigate this issue further based on the feedback I receive on the model.}. One possible fix is to make the rate of returns stochastic even during agents' lifetime, and that might reduce the reliance on bequests and instead create wealth inequality through differences in returns. I'll leave investigating this possibility for future.
+
+
+
+\section{Tax Reforms}
+
+\subsubsection{Aggregate Results}
+
+In this section, we talk about the policy experiments we conduct with our model. Specifically, we replace the capital-income tax in the baseline model with either a wealth tax or an inheritance tax, while keeping government revenue the same as in the baseline model. In other words, we find the values of $\tau_{w}$ (or $\tau_{b}$), $\bar{r}$, and $\bar{w}$ such that the capital and labor demanded by firms match the supply from households, and the government earns the same amount of tax revenue as in the baseline economy.
+
+
+\begin{table}[h!]
+	\centering
+	\caption{Tax Reform: Change in Macro Variables from Current U.S. Benchmark}
+	\label{Table-4} 
+	\begin{tabular}{lccccccc}
+		\toprule
+		& \multicolumn{5}{c}{Quantities (\% change)} & \multicolumn{2}{c}{Prices (change)} \\
+		\cmidrule(lr){2-6} \cmidrule(lr){7-8}
+		& $K$ & $K/Y$ & $L$ & $Y$ & $C$ & $\bar{w}$ &  $\Delta r^\dagger$  \\
+		\midrule
+		$\tau_{w}$ reform & 21.6 & 6.8 & 0 & 6.8 & 10.3 & 5.9  & -0.708 \\
+		\cite{guvenen2023use} $\tau_{w}$ reform &  16.4 & 6.7 & 1.2 & 9.2 & 9.5 & 8.0 & 0.21  \\
+		$\tau_{b}$ reform & -1.48 & -1.76 & 0 & -0.49 & 4.68 & -1.49  &  0.198 \\
+		\bottomrule
+	\end{tabular}
+	\caption*{\footnotesize \textit{Notes.} $\tau_{w}$ and $\tau_{b}$ refer to either wealth or bequest tax reforms, both keeping the government revenue constant. The second row reports the numbers from the experiment in \cite{guvenen2023use} where they replace capital-income tax with wealth tax in a revenue-neutral sense.
+	Percentage changes are computed with respect to the benchmark economy, which has $\tau_k = 25\%$, $\tau_w = 0\%, and \tau_{b} = 0.$ $\dagger$ Changes in the interest rate are reported in percentage points.}
+\end{table}
+
+The results of the two experiments are shown in Table-\ref{Table-4}. The revenue-neutral reform requires a wealth tax of $\tau_{w} = 7.9\%$ (for one model period, equal to 12 years), or a one-time inheritance tax of $\tau_{b} = 65.6\%$ under the bequest tax regime. The first row of Table-\ref{Table-4} displays the impact on aggregate quantities when shifting to a wealth tax reform. Consistent with \cite{guvenen2023use}, all aggregate quantities increase. The capital stock rises by 21\%, and the K/Y ratio increases from 3 to 3.2. Since our model assumes an exogenous labor supply, there is no change in L compared to the benchmark economy. Both output and consumption increase by 6.8\% and 10\%, respectively. The second row shows the corresponding figures from the wealth reform in \cite{guvenen2023use}, and despite our model's simplicity, the results are similar to theirs. The rise in consumption is mainly due to higher wages and an increase in capital stock. The market interest rate drops by 7.08 percentage points relative to the baseline case. In summary, the wealth tax improves the economy's aggregates compared to the benchmark economy, even when considering non-homothetic preferences. This indicates that the findings in \cite{guvenen2023use} are robust to their assumptions about the CRRA parameter on bequests. However, our model needs to incorporate more features, such as endogenous labor supply and stochastic idiosyncratic rates of return during an agent's lifetime, to accurately test the robustness of that assumption. These results should be viewed as a preliminary step in that direction.
+
+Switching to a one-time inheritance tax, paid by heirs upon receiving bequests, results in lower overall economic aggregates except for consumption, which increases by 4.7\% compared to the benchmark economy. This increase in consumption can be explained by the fact that inheritance taxes primarily affect wealthy households, who save to leave bequests. In contrast, non-wealthy households, who save for precautionary reasons, do not pay taxes on their assets or the income generated from them. Consequently, these households have more market resources available, increasing their consumption compared to a benchmark economy where everyone pays capital-income taxes. However, this tax structure disproportionately burdens wealthy households, potentially distorting their savings incentives. As a result, they may consume more of their market resources and save less. This decrease in savings leads to lower capital accumulation and, subsequently, reduced economic output.
+
+The distributional effects of switching from capital-income taxation to wealth taxation align with the findings of Guvenen et al. (2023). Specifically, wealth inequality increases, with the top 1\% share rising from 34\% under capital-income taxation to 42\% under revenue-neutral wealth taxation, and the top 10\% share increasing from 68\% to 72\%. In Guvenen et al. (2023), the corresponding top 1\% share increases from 36\% to 43\%, and the top 10\% share from 66\% to 71\%. Conversely, shifting to bequest taxes results in minimal change in wealth inequality. The top 1\% share increases slightly from 34\% to 35\%, and the top 10\% share from 68\% to 69\%. Next, we turn to examining the welfare effects from these reforms. This comparison is evident from the Lorenz curves constructed using SCF data, as well as simulated data from both the baseline economy and the tax-reform economies (see Figure-\ref{Fig_2}).
+
+
+\subsubsection{Welfare Analysis}
+
+To quantify the welfare effects of the reforms, we follow \cite{guvenen2023use} and construct two measures. The first measure is at the individual level, allowing us to assess the gains and losses experienced by different groups. We denote the state space as $\mathit{S} = \left(m, \mathbf{S}\right)$, where $\mathbf{S} = \left(h, r, z, \phi, m^p(h^p, r^p)\right)$. For an individual aged $k$ in state $\mathit{S}$ in the benchmark economy, $CE_{1}(k, \mathit{S})$ represents the fixed proportional consumption transfers at all future dates and states that make the individual indifferent between the stationary equilibrium of the benchmark and reform economy. The precise mathematical definition is as follows:
+
+
+\begin{equation}\label{Eq_10}
+	\begin{aligned}
+		& V_{k}^{bench.}\left((1 + CE_{1}(k, \mathit{S}))\times c_{k}^{bench}(\mathit{S})  \right) = V_{k}^{reform}\left(c_{k}^{reform}(\mathit{S})  \right) \\
+	\end{aligned}
+\end{equation}
+
+where $V_k$ is the lifetime value function starting from state $\left(k, \mathit{S}\right)$ from allocation $\left(c \right)$. The superscript indicates the economy we are in-the benchmark economy or reform economy where reform $\in  \left(wealth, bequest\right)$. In simple terms, \( CE_1(k, S) \) represents the percentage change in consumption at all future dates and states needed to make an agent indifferent between the stationary equilibria of the two economies, starting from the state \((k, S)\). To obtain an overall measure of welfare, we consider the welfare change for newborns. This is calculated by integrating over the stationary distribution in the benchmark economy \((\mathbb{D}_{k=1}^{bench})\).
+
+\begin{equation}\label{Eq_11}
+	\begin{aligned}
+		& \overline{CE}_{1} = \sum_{\mathit{S}} \mathbb{D}\left(k=1, \mathit{S}\right) \times CE_{1}\left(k = 1, \mathit{S}\right) \\
+	\end{aligned}
+\end{equation}
+
+Since, lifetime expected utility is given by $\mathbf{E}_{0}\left(\sum_{k=1}^{T} \beta^{k-1}\left[\psi_{k}u(c_{k}) + (1 - \psi_{k})v(b)\right]\right)$  and  $u(c) = \frac{c^{1 - \rho}}{1 - \rho}$, we can use value functions to directly compute $CE_{1}(k, \mathit{S})$:
+
+
+\begin{equation}\label{Eq_12}
+	\begin{aligned}
+		& 1 + CE_{1}(k, \mathit{S}) = \left(\frac{V^{reform}_{k}(\mathit{S}) - B^{bench}_{k}(\mathit{S})}{V^{bench}_{k}(\mathit{S}) - B^{bench}_{k}(\mathit{S})} \right)^{\frac{1}{1 - \rho}} \\
+	\end{aligned}
+\end{equation}
+
+In this context, \(V^{bench}_{k}(\mathit{S})\) denotes the value function for an agent of age \(k\) in state \(\mathit{S}\), while \(B^{bench}_{k}(\mathit{S})\) represents the expected discounted utility of bequests. Consequently, the difference \(V^{bench}_{k}(\mathit{S}) - B^{bench}_{k}(\mathit{S})\) isolates the value derived solely from consumption.
+
+The second measure, \(\overline{CE}_{2}\), as introduced by Lucas (1987), serves as an aggregate welfare indicator. This measure calculates the constant proportional consumption transfer (at all dates and states) required for all newly born individuals in the baseline economy to achieve the same average lifetime utility as in the post-tax reform economy. The mathematical expression for this measure is as follows:
+
+\begin{equation}\label{Eq_13}
+	\begin{aligned}
+		& \sum_{\mathit{S}} \mathbb{D}^{bench} \left(k=1, \mathit{S}\right) \cdot V_{k=1}^{bench}\left((1 + \overline{CE}_{2})c_{k=1}^{bench}\right) = 
+		     \sum_{\mathit{S}} \mathbb{D}^{reform} \left(k=1, \mathit{S}\right) \cdot V_{k=1}^{reform}\left(c_{k=1}^{reform}\right) \\
+	\end{aligned}
+\end{equation}
+
+To derive the closed-form expression for welfare gains, we start by defining the average expected discounted value of the utility payoff from bequests for newborn agents.
+
+\begin{equation}\label{Eq_14}
+	\begin{aligned}
+		& \overline{B}_{k=1}^{bench}(\mathit{S}) = \sum_{\mathit{S}}\mathbb{D}^{bench}(k=1, \mathit{S}) \cdot B_{k=1}^{bench}(\mathit{S})
+	\end{aligned}
+\end{equation}
+
+Then the expression for the welfare gain is as follows:
+
+\begin{equation}\label{Eq_15}
+	\begin{aligned}
+		& 1 + \overline{CE}_{2} = \left(\frac{\sum_{\mathit{S}}\mathbb{D}^{reform}(1, \mathit{S}) \cdot V_{1}^{reform}(\mathit{S}) -  \overline{B}_{1}^{bench}(\mathit{S})}{\sum_{\mathit{S}}\mathbb{D}^{bench}(1, \mathit{S}) \cdot V_{1}^{bench}(\mathit{S}) -  \overline{B}_{1}^{bench}(\mathit{S})} \right) \\
+	\end{aligned}
+\end{equation}
+
+
+
+\begin{table}[h!]
+	\centering
+	\caption{Average Welfare Gain from Tax Reform}
+		\label{Table-5} 
+	\begin{tabular}{l*{3}{>{\centering\arraybackslash}p{3cm}}}
+		\toprule
+		& 	\cite{guvenen2023use} $\tau_{w}$ reform & $\tau_{w}$ reform & $\tau_{b}$ reform\\
+		\midrule
+		$\overline{CE}_{1}$ & 6.8 & 2.17 & 1.3 \\
+		$\overline{CE}_{2}$ & 7.2 & 1.91  & 0.7\  \\
+		\% with welfare gain & 67.5 & 89.9 & 6.54  \\
+		\bottomrule
+	\end{tabular}
+		\caption*{\footnotesize \textit{Notes.} The welfare figures report the percentage gain in consumption-equivalent terms from each tax reform relative to the current U.S. benchmark economy. All numbers reported in the table are in percentage points.}
+\end{table}
+
+Next, we present the results in Table-\ref{Table-5}. For the $\tau_{w}$ reform, newborns in the benchmark economy need an average compensation of 2.17\%  of their consumption to be indifferent to the revenue-neutral wealth-tax reform using $\overline{CE}_1$ measure , and 1.91\% using the $\overline{CE}_2$ measure. The corresponding figures from \cite{guvenen2023use} are shown in column-1, which indicate larger average gains than our findings. To investigate the source of this discrepancy, we will analyze how welfare gains are distributed across the population, categorized by population and investment ability. For the $\tau_{b}$ reform, newborns need an average compensation of 1.3\% and 0.7\% of their consumption to be indifferent to the revenue-neutral switch from a capital-income tax regime to an inheritance tax regime. It is evident that agents benefit more from a shift to a wealth-tax regime compared to a shift to a bequest-tax regime even though the differences are modest.
+
+Next, we examine how welfare gains are distributed among the population. We focus on individuals of different age groups, categorized by their investment capabilities. For our rate of return estimation, we use a five-point distribution, where each individual is assigned a rate of return from one of these points. A higher point in this distribution indicates greater investment ability, resulting in higher rates of return for any given market interest rate and level of savings. Our results are presented in Table-\ref{Table-6}. 
+
+We present results for five different age groups: 20-32, 33-34, 45-56, 57-68, and retirees. Agents in the first three age groups make consumption and saving decisions while they are active in the labor market, whereas agents aged 57-68 make decisions knowing they will retire in the next period. Within each age group, we analyze how welfare varies based on the investment ability of the agents. Each cell in the table reports average welfare change for the corresponding group.
+
+\begin{table}[h!]
+	\centering
+	\caption{Welfare Gain/Loss by Age Group and Investment Ability}
+	\label{Table-6} 
+	\begin{tabular}{l*{5}{>{\centering\arraybackslash}p{1.5cm}}}
+		\toprule
+		& \multicolumn{5}{c}{\textbf{Investment ability groups}} \\
+		\cmidrule(lr){2-6}
+		\textbf{Age groups} & Low & Medium & High & Very High & Top \\
+		\midrule
+		\multicolumn{6}{l}{\textbf{Panel A: $\tau_{w}$ reform}} \\
+		20--32 (newborns) & 1.54 & 1.58 & 1.595 & 4.07 & 4.9 \\
+		33--44 & 1.58 & 1.66 & 1.68 & 4.3 & 5.06 \\
+		45--56 & 1.71 & 1.84 & 1.86 & 4.47 & 4.98 \\
+		57--68 & -2.97 & -2.93 & -2.8 & -2.43 & -2.42 \\
+		68+ & -4.44 & -4.36 & -4.25 & -3.04 & -1.8 \\
+		\midrule
+		\multicolumn{6}{l}{\textbf{Panel B: $\tau_{b}$ reform}} \\
+		20--32 (newborns) & -0.77 & -0.12 & -0.02 & 5.96 & 5.3 \\
+		33--44 & -0.79 & -0.17 & -0.085 & 5.99 & 5.53 \\
+		45--56 & -0.83 & -0.22 & -0.142 & 5.23 & 5.09 \\
+		57--68 & -5.24 & -5.22 & -5.21 & -5.38 & -5.44 \\
+		68+ & -4.85 & -4.8 & -4.75 & -5.19 & -5.54 \\
+		\bottomrule
+	\end{tabular}
+	\caption*{\footnotesize \textit{Notes.} Each entry reports the average welfare gain or loss ($CE_1$) from the $\tau_{w}$ and $\tau_{b}$ tax reforms relative to the benchmark model for individuals in each age and investment ability group. Averages are computed with respect to the benchmark model's distribution. All numbers reported in the table are in percentage points.}
+\end{table}
+
+\begin{table}[h!]
+	\centering
+	\caption{Welfare Gain/Loss by Age Group and Entrepreneurial Ability in \cite{guvenen2023use}}
+	\begin{tabular}{l*{7}{>{\centering\arraybackslash}p{1.5cm}}}
+		\toprule
+		& \multicolumn{6}{c}{\textbf{Entrepreneurial ability groups} ($\bar{z}_i$ percentiles)} \\
+		\cmidrule(lr){2-7}
+		\textbf{Age groups} & 0--40 & 40--80 & 80--90 & 90--99 & 99--99.9 & 99.9+ \\
+		\midrule
+		\multicolumn{7}{l}{\textbf{Revenue Neutral $\tau_{w}$ reform in \cite{guvenen2023use}}} \\
+		20 (newborn) & 6.7 & 6.3 & 6.8 & 8.5 & 11.5 & 13.4 \\
+		21--34 & 6.3 & 5.5 & 5.5 & 6.5 & 8.5 & 9.7 \\
+		35--49 & 4.9 & 3.8 & 3.3 & 3.3 & 3.1 & 2.8 \\
+		50--64 & 2.2 & 1.5 & 1.1 & 0.9 & 0.4 & -0.2 \\
+		65+ & -0.2 & -0.3 & -0.4 & -0.4 & -0.7 & -1.0 \\
+		\bottomrule
+	\end{tabular}
+	\caption*{\footnotesize \textit{Notes.}  Each entry reports the average welfare gain or loss ($CE_1$) from the revenue neutral wealth tax reforms relative to the current U.S. benchmark for individuals in each age and entrepreneurial ability group. The entrepreneurial ability is classifies six bins that become finer at the top end. Higher ability entrepreneurs correspond to higher idiosyncratic rate of returns.}
+\end{table}
+
+
+Results from a switch to wealth taxes are reported in panel-(a). There are couple of takeaways from this analysis. First, newborns benefit from the shift to a revenue-neutral wealth tax reform. Individuals with better investment skills experience higher gains—the top group sees a 4.9\% increase, compared to a 1.54\% increase for the lowest group. This positive welfare change is consistent across all working-age groups. However, the reform is detrimental to retirees. Upon retirement, individuals must pay wealth taxes on their savings while receiving stagnant pensions, as there is no productivity growth during retirement. This decline in income growth leads to reduced savings each period, resulting in a lower ratio of capital income to wealth for any given investment ability. Consequently, the tax burden of wealth taxation is higher relative to capital income taxation for older individuals. Notably, even older individuals earning higher returns are less adversely affected compared to their lower-return counterparts, due to the reallocation mechanism of wealth taxation. 
+
+
+These findings align with the results of \cite{guvenen2023use}. Our relatively simple model replicates their findings (see Table 7), despite significant differences between our model and theirs. For example, their model includes labor-leisure decisions and entrepreneurs earning heterogeneous, stochastic rates of return throughout their lifetimes. Our model lacks these features, making it difficult to determine whether the weaker welfare gains for young working agents and the increased welfare losses for older individuals in our model are due to these missing elements or the incorporation of non-homotheticity. Investigating this claim is beyond the scope of this paper.
+
+How do agents fare under the bequest tax reform? The results are shown in panel (b) of Table \ref{Table-6}. Only working-age individuals with high investment ability experience welfare gains from this reform; everyone else is worse off. Lower wages, resulting from reduced capital stock and output in the reform economy compared to the baseline case, negatively impact younger individuals with low investment ability. The benefits from not paying capital income taxes are insufficient to offset the decrease in wages, as they do not earn a higher rate of return. 
+Conversely, young people with high investment returns benefit from higher consumption levels since the tax savings on capital income outweigh the lower wages. They only pay a one-time inheritance tax on the bequests they receive from their parents.
+
+Retirees, or those nearing retirement, are particularly disadvantaged because they enter retirement with less wealth than in the benchmark economy. This is due to lower wages and higher consumption while they are still in the labor force. The bequests they receive are also of smaller size than benchmark economy due to a massive one-time inheritance tax. Since pensions are indexed to market wages, they also earn less during retirement. This, in turn, forces them to reduce their consumption relative to the benchmark economy, affecting all investment ability groups uniformly. 
+
+
+\section{Taking Stock and Next Steps}
+
+In this article, we examine the robustness of the results presented by \cite{guvenen2023use}. Specifically, their conclusion that wealth taxation is less distortionary than capital income taxation under rate of return heterogeneity holds even when non-homothetic preferences are introduced  seriously into the model. We estimated a general equilibrium overlapping generations model and found that the CRRA parameter for bequests (1.89) is slightly lower than the CRRA parameter for consumption (2). To test the sensitivity of this difference on the conclusions of Guvenen et al. (2023), we conducted a similar experiment, replacing the capital income tax with a wealth tax. Our results, consistent with their findings, show that wealth taxation leads to higher wages, consumption, capital stock, and overall welfare. Young, working-age individuals with high investment ability benefit the most from this reform.
+
+Additionally, we assessed an experiment where capital-income taxation was replaced with a one-time revenue-neutral inheritance tax. The results are mixed. This tax reform leads to a slight welfare improvement in the economy  while maintaining the same level of wealth inequality. However, it results in lower aggregates, including capital stock, output, and wages, except for consumption. Only working-age agents with exceptionally high investment ability experience a positive welfare gain from this reform. The replacement of capital-income taxation increases average consumption, reduces savings, lowers capital stock, and decreases output. In general equilibrium, this translates to lower wages, adversely affecting agents primarily dependent on wage income. Retirees are the most affected group because they enter retirement with lower savings and receive lower pension income relative to benchmark economy with capital-income taxation.
+
+While our model broadly replicates the results of \cite{guvenen2023use}, there are significant differences. Notably, our model does not include labor-leisure decisions, entrepreneurs, or stochastic rates of return within an agent's lifetime. Future iterations will incorporate these features to enhance the model's accuracy. Additionally, we plan to conduct an optimal taxation analysis and examine the transitional dynamics of the reforms in subsequent versions.
+
+%Despite our model's success in broadly replicating the results found in \cite{guvenen2023use}, there are notable differences. First, our model does not feature labor-leisure decisions, entrepreneurs, or stochastic rate of returns within an agents lifetime. Introducing those and other relevant features to our model is what we intend to do next.
+%%To what extent, our results are sensitive to the introduction of these features remains to be seen. 
+%In addition, we also aim to do an optimal taxation analysis, and transitional dynamics of the reforms in the next iteration.
+
+
+
+
+
+
+
+
+
+
+\bibliographystyle{chicago}
+\bibliography{References_BPCIA}
+\newpage
+
+%\appendix
+%\section{Appendix}
+\appendix
+\section{Appendix}
+
+
+\begin{table}[h!]
+	\centering
+	\caption{Skill Transmission Matrix}
+	\label{Table-Chetty} 
+	\begin{tabular}{lcccccc}
+		\hline
+		&   &   Parent's & quintile & &  \\
+		Child quintile & 1 & 2 & 3 & 4 & 5 \\
+		\hline
+		1 & 0.337 & 0.242 & 0.178 & 0.134 & 0.109 \\
+		2 & 0.280 & 0.242 & 0.198 & 0.160 & 0.120 \\
+		3 & 0.184 & 0.217 & 0.221 & 0.208 & 0.170 \\
+		4 & 0.124 & 0.176 & 0.202 & 0.244 & 0.236 \\
+		5 & 0.075 & 0.123 & 0.183 & 0.254 & 0.365 \\
+		\hline
+	\end{tabular}
+\\
+\bigskip
+\tiny{Notes: This table, sourced from Chetty et al. (2014), displays the proportion of children in each income quintile, based on their parents' income quintile, for nearly 9.9 million children born between 1980 and 1982.}
+\end{table}
+
+
+
+
+
+
+
+
+\end{document}
+
+
+
+
